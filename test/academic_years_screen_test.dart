@@ -9,7 +9,7 @@ import 'package:school_app/data/services/academic_year_service.dart';
 import 'package:school_app/features/academic_years/academic_years_screen.dart';
 
 void main() {
-  const year = AcademicYearModel(
+  final year = AcademicYearModel(
     id: 'year-2026',
     schoolId: 'school-1',
     name: '2026-2027',
@@ -26,12 +26,11 @@ void main() {
           ProviderScope(
             overrides: [
               authProvider.overrideWith((ref) => _TestAuthNotifier()),
-              academicYearServiceProvider.overrideWithValue(_TestAcademicYearService()),
+              academicYearServiceProvider.overrideWithValue(
+                _TestAcademicYearService(),
+              ),
             ],
-            child: MaterialApp(
-              theme: theme,
-              home: const AcademicYearsScreen(),
-            ),
+            child: MaterialApp(theme: theme, home: const AcademicYearsScreen()),
           ),
         );
         await tester.pumpAndSettle();
@@ -40,12 +39,18 @@ void main() {
         final date = tester.widget<Text>(find.text(year.dateRangeFormatted));
         final statusLabel = tester.widget<Text>(find.text('Deactivate'));
         final editButton = tester.widget<OutlinedButton>(
-          find.ancestor(of: find.text('Edit'), matching: find.byType(OutlinedButton)),
+          find.ancestor(
+            of: find.text('Edit'),
+            matching: find.byType(OutlinedButton),
+          ),
         );
 
         expect(date.style?.color, onSurface);
         expect(statusLabel.style?.color, onSurface);
-        expect(editButton.style?.foregroundColor?.resolve(const <WidgetState>{}), onSurface);
+        expect(
+          editButton.style?.foregroundColor?.resolve(const <WidgetState>{}),
+          onSurface,
+        );
         expect(find.byIcon(Icons.toggle_on_rounded), findsOneWidget);
         expect(find.byIcon(Icons.edit_outlined), findsOneWidget);
         expect(find.byIcon(Icons.delete_outline_rounded), findsOneWidget);
@@ -72,13 +77,13 @@ class _TestAuthNotifier extends AuthNotifier {
 class _TestAcademicYearService extends AcademicYearService {
   @override
   Future<List<AcademicYearModel>> fetchAcademicYears(String schoolId) async => [
-        const AcademicYearModel(
-          id: 'year-2026',
-          schoolId: 'school-1',
-          name: '2026-2027',
-          startDate: DateTime(2026, 4, 1),
-          endDate: DateTime(2027, 3, 31),
-          createdAt: DateTime(2026, 1, 1),
-        ),
-      ];
+    AcademicYearModel(
+      id: 'year-2026',
+      schoolId: 'school-1',
+      name: '2026-2027',
+      startDate: DateTime(2026, 4, 1),
+      endDate: DateTime(2027, 3, 31),
+      createdAt: DateTime(2026, 1, 1),
+    ),
+  ];
 }
