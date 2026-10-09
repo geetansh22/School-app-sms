@@ -306,6 +306,7 @@ class _AcademicYearsScreenState extends ConsumerState<AcademicYearsScreen> {
   @override
   Widget build(BuildContext context) {
     final profile = ref.watch(authProvider);
+    final onSurface = Theme.of(context).colorScheme.onSurface;
 
     return Scaffold(
       appBar: AppBar(
@@ -503,7 +504,7 @@ class _AcademicYearsScreenState extends ConsumerState<AcademicYearsScreen> {
                                     Text(
                                       year.dateRangeFormatted,
                                       style: AppTypography.bodySmall.copyWith(
-                                        color: AppColors.pureWhite,
+                                        color: onSurface,
                                         fontWeight: FontWeight.w600,
                                       ),
                                     ),
@@ -527,7 +528,7 @@ class _AcademicYearsScreenState extends ConsumerState<AcademicYearsScreen> {
                                       label: Text(
                                         isActive ? 'Deactivate' : 'Activate',
                                         style: TextStyle(
-                                          color: isActive ? AppColors.pureWhite : AppColors.coolGray,
+                                          color: isActive ? onSurface : AppColors.coolGray,
                                           fontWeight: FontWeight.w600,
                                         ),
                                       ),
@@ -538,7 +539,7 @@ class _AcademicYearsScreenState extends ConsumerState<AcademicYearsScreen> {
                                     // Edit button
                                     OutlinedButton.icon(
                                       style: OutlinedButton.styleFrom(
-                                        foregroundColor: AppColors.pureWhite,
+                                        foregroundColor: onSurface,
                                         side: const BorderSide(color: AppColors.coolGray, width: 0.8),
                                       ),
                                       icon: const Icon(Icons.edit_outlined, size: 15),
